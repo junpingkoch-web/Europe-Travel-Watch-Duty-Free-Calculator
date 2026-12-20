@@ -14,6 +14,13 @@
    * referendum on 29 Nov 2026; if passed it takes effect 1 Jan 2028, so
    * ch.vat stays 8.1 until then. Sources disagree on whether the increase is
    * time-limited to 2033; unresolved, check the Federal Chancellery.
+   *
+   * Monthly re-check (2026-12-20): Swiss voters REJECTED the proposed
+   * 8.1%->8.5% VAT hike in the 29 Nov 2026 national referendum (44.80% Yes /
+   * 55.20% No, per admin.ch / ch.ch). Swiss standard VAT stays 8.1%
+   * (accommodation 3.8%, reduced 2.6%). FR (20%), IT (22%), DE (19%), ES (21%)
+   * standard rates and typical refund shares remain unchanged; UK Retail Export
+   * Scheme remains abolished (0% refund).
    */
   var COUNTRY_FACTS = [
     { id: "fr",   currency: "EUR", vat: 20,  refund: 12 },
@@ -25,7 +32,7 @@
     { id: "custom", currency: "EUR", vat: 20, refund: 12 }
   ];
 
-  var LAST_UPDATED = "2026-10-12";
+  var LAST_UPDATED = "2026-12-20";
 
   var I18N = {
     zh: {
