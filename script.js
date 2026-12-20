@@ -512,7 +512,10 @@
     applyThreshold();
     updateDynCurrency();
     calc();
-    try { localStorage.setItem("eu-watch-calc-lang", lang); } catch (e) {}
+    try {
+      localStorage.setItem("siteLang", lang);
+      localStorage.setItem("eu-watch-calc-lang", lang);
+    } catch (e) {}
   }
 
   document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -535,7 +538,7 @@
 
   var initialLang = "en";
   try {
-    var saved = localStorage.getItem("eu-watch-calc-lang");
+    var saved = localStorage.getItem("siteLang") || localStorage.getItem("eu-watch-calc-lang");
     if (saved && I18N[saved]) {
       initialLang = saved;
     } else {
@@ -548,4 +551,22 @@
   populateCountries(0);
   applyCountryFacts();
   setLang(initialLang);
+
+  (function initThemeToggle() {
+    var toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
+    function isDark() {
+      var attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark") return true;
+      if (attr === "light") return false;
+      return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    toggle.setAttribute("aria-pressed", isDark() ? "true" : "false");
+    toggle.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("siteTheme", next); } catch (e) {}
+      toggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+    });
+  })();
 })();
