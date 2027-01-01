@@ -21,6 +21,13 @@
    * (accommodation 3.8%, reduced 2.6%). FR (20%), IT (22%), DE (19%), ES (21%)
    * standard rates and typical refund shares remain unchanged; UK Retail Export
    * Scheme remains abolished (0% refund).
+   *
+   * Monthly re-check (2027-01-01): re-verified against ESTV (Dec 29, 2026) and
+   * EU 2027 VAT summaries — all 5 standard rates unchanged for 2027: CH 8.1%,
+   * FR 20%, IT 22%, DE 19%, ES 21%. (Note: Swiss Parliament is debating a
+   * separate temporary +0.2 pp army-funding VAT hike to 8.3%, which would
+   * still require a national referendum; nothing changes for 2027.) UK Retail
+   * Export Scheme remains abolished (0% refund).
    */
   var COUNTRY_FACTS = [
     { id: "fr",   currency: "EUR", vat: 20,  refund: 12 },
@@ -32,7 +39,7 @@
     { id: "custom", currency: "EUR", vat: 20, refund: 12 }
   ];
 
-  var LAST_UPDATED = "2026-12-20";
+  var LAST_UPDATED = "2027-01-01";
 
   var I18N = {
     zh: {

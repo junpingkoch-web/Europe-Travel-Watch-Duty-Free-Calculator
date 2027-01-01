@@ -1,0 +1,40 @@
+name: Monthly VAT & Refund Rules Review
+
+on:
+  schedule:
+    # 1st of every month at 06:00 UTC (07:00 CET / 08:00 CEST in Switzerland)
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monthly-vat-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate monthly VAT & FX checklist
+        id: report
+        run: python3 scripts/monthly_refresh.py
+
+      - name: Open monthly review Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.report.outputs.month }}
+          ECB_DATE: ${{ steps.report.outputs.ecb_date }}
+        run: |
+          TITLE="Monthly VAT & refund rules review — ${MONTH} (ECB ${ECB_DATE})"
+          if gh issue list --state open --search "\"Monthly VAT & refund rules review — ${MONTH}\" in:title" --json number --jq 'length' | grep -q '^0$'; then
+            gh issue create --title "$TITLE" --body-file monthly_report.md
+          else
+            echo "Open monthly review issue already exists for ${MONTH}"
+          fi
